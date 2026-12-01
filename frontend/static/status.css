@@ -1,0 +1,24 @@
+body { background: #f3f6f2; }
+.public-status { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 38px 0 28px; }
+.status-brand { width: fit-content; margin-bottom: 65px; color: #1c2a23; }
+.status-brand > span:last-child > span { color: #7d8b81; }
+.status-brand .brand-mark i { background: #4a8059; }
+.status-eyebrow { color: #78877d; font: 500 9px var(--mono); letter-spacing: .1em; }
+.public-status h1 { margin: 9px 0 20px; font-size: 30px; font-weight: 600; }
+.public-status .health-banner { margin-bottom: 13px; }
+.public-status .health-banner.is-waiting { border-color: #ebdfbc; background: #fdfaf2; }
+.public-status .health-banner.is-waiting .health-symbol { background: #fbf5e5; color: #99772e; }
+.public-monitor-panel { padding: 17px 18px 4px; }
+.public-panel-heading { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid #edf0ec; }
+.public-panel-heading strong { color: #809086; font: 9px var(--mono); }
+.public-monitor { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 0; border-bottom: 1px solid #edf0ec; }
+.public-monitor:last-child { border-bottom: 0; }
+.public-service-name { display: grid; min-width: 0; gap: 4px; }
+.public-service-name strong { color: #34443a; font-size: 11px; }
+.public-service-name span { overflow: hidden; color: #89958c; font: 8px var(--mono); text-overflow: ellipsis; }
+.public-service-meta { display: flex; align-items: center; justify-content: end; gap: 12px; color: #78857c; font-size: 9px; white-space: nowrap; }
+.public-service-meta time { color: #929d95; font: 8px var(--mono); }
+.public-empty { padding: 18px 0; color: #87938a; font-size: 10px; }
+.public-status footer { padding-top: 20px; color: #929d95; font-size: 9px; text-align: center; }
+.public-status footer a { color: #4f765b; }
+@media (max-width: 640px) { .public-status { padding-top: 24px; }.status-brand { margin-bottom: 42px; }.public-status h1 { font-size: 25px; }.public-monitor { align-items: start; flex-direction: column; }.public-service-meta { flex-wrap: wrap; justify-content: start; gap: 8px; }.public-monitor-panel { padding-right: 12px; padding-left: 12px; } }

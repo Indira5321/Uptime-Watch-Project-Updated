@@ -1,0 +1,21 @@
+{% extends "workspace_base.html" %}
+{% block page_content %}
+<section class="page-intro">
+  <div><div class="eyebrow">NOTIFICATIONS</div><h1>Alert settings</h1><p>Send a webhook notification when a website goes down or recovers.</p></div>
+</section>
+
+<section class="panel alert-panel standalone-panel">
+  <div class="panel-heading"><div><span class="panel-kicker">WEBHOOK ALERTS</span><h2>Configure notifications</h2><p>Each monitor can have one private webhook URL.</p></div><span class="webhook-badge">HTTP WEBHOOK</span></div>
+  <div class="alert-content">
+    <label for="alert-monitor">Monitor</label>
+    <select id="alert-monitor" aria-label="Monitor for alert settings"><option value="">Choose a monitor</option></select>
+    <form id="alert-form">
+      <label for="webhook-url">Webhook URL</label>
+      <div class="webhook-input"><input id="webhook-url" type="url" placeholder="https://your-alert-endpoint.example/webhook" autocomplete="url" required><button class="button button-primary" type="submit">Save alert</button></div>
+      <p class="form-help">The URL is kept private. Alert delivery errors are logged by the worker and do not stop website checks.</p>
+    </form>
+    <button class="text-button danger-text" id="remove-alert" type="button" hidden>Remove webhook</button>
+    <div class="alert-state" id="alert-state" role="status">Choose a monitor to configure its alert.</div>
+  </div>
+</section>
+{% endblock %}

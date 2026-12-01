@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f2">
+  <title>{{ owner }} service status | Uptime Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='uptime.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='status.css') }}">
+</head>
+<body>
+  <main class="public-status">
+    <a class="brand status-brand" href="/" aria-label="Uptime Watch"><span class="brand-mark"><i></i><i></i><i></i></span><span>uptime<span>watch</span></span></a>
+    <div class="status-eyebrow">PUBLIC SERVICE STATUS</div>
+    <h1>{{ owner }} status</h1>
+    <section class="health-banner{% if overall_status == 'Some issues' %} is-down{% elif overall_status != 'Operational' %} is-waiting{% endif %}">
+      <span class="health-symbol">{% if overall_status == 'Operational' %}✓{% elif overall_status == 'Some issues' %}!{% else %}…{% endif %}</span>
+      <div><strong>{{ overall_status }}</strong><small>Current status of monitored websites</small></div>
+    </section>
+    <section class="panel public-monitor-panel">
+      <div class="public-panel-heading"><span class="panel-kicker">MONITORED WEBSITES</span><strong>{{ monitors|length }} service{% if monitors|length != 1 %}s{% endif %}</strong></div>
+      {% if monitors %}
+        {% for monitor in monitors %}
+          <article class="public-monitor">
+            <div class="public-service-name"><strong>{{ monitor["name"] }}</strong><span>{{ monitor["url"] }}</span></div>
+            <div class="public-service-meta">
+              <span class="status-pill status-{% if monitor['last_is_up'] is none %}unknown{% elif monitor['last_is_up'] %}up{% else %}down{% endif %}">
+                <i></i><span>{% if monitor["last_is_up"] is none %}Waiting{% elif monitor["last_is_up"] %}Operational{% else %}Down{% endif %}</span>
+              </span>
+              {% if monitor["last_response_time_ms"] is not none %}<span>{{ monitor["last_response_time_ms"]|round|int }} ms</span>{% endif %}
+              <time>{{ monitor["last_checked_at"] or "Not checked yet" }}</time>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="public-empty">No websites have been added to this status page yet.</p>
+      {% endif %}
+    </section>
+    <footer>Powered by <a href="{{ url_for('login') }}">Uptime Watch</a></footer>
+  </main>
+</body>
+</html>

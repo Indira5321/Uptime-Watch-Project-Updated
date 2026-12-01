@@ -1,0 +1,18 @@
+{% extends "workspace_base.html" %}
+{% block page_content %}
+<section class="page-intro">
+  <div><div class="eyebrow">EVENT HISTORY · INCIDENT RESPONSE</div><h1>Incidents</h1><p>Review website outages, acknowledge alerts, and resolve incidents.</p></div>
+  <button class="text-button" id="refresh-button" type="button">Refresh <span>↻</span></button>
+</section>
+
+<section class="panel incidents-page-panel">
+  <div class="panel-heading">
+    <div><span class="panel-kicker">MONITOR EVENTS</span><h2>Incident history</h2><p>Incidents close automatically when a monitor recovers. You can also resolve one manually.</p></div>
+    <label class="incident-filter-label" for="incident-filter">Show
+      <select id="incident-filter"><option value="all">All incidents</option><option value="open">Open</option><option value="resolved">Resolved</option></select>
+    </label>
+  </div>
+  <div class="incident-list incident-page-list" id="incident-list" aria-live="polite"></div>
+  <div class="empty-state" id="incident-empty" hidden><span class="empty-mark">✓</span><strong>No incidents recorded</strong><span>When a monitored website goes down, the incident will appear here.</span></div>
+</section>
+{% endblock %}

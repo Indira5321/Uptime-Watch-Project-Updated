@@ -1,0 +1,53 @@
+{% extends "workspace_base.html" %}
+{% block page_content %}
+<section class="page-intro">
+  <div><div class="eyebrow">YOUR WEBSITES · LIVE MONITORING</div><h1>Monitors</h1><p>Add websites and review their current health and response-time history.</p></div>
+  <button class="button button-primary" id="open-monitor-form" type="button"><span>＋</span> Add a monitor</button>
+</section>
+
+<section class="panel monitor-panel">
+  <div class="panel-heading">
+    <div><span class="panel-kicker">WEBSITES</span><h2>Your monitors</h2><p>Choose a monitor to view its response-time history.</p></div>
+    <button class="text-button" id="refresh-button" type="button">Refresh <span>↻</span></button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>MONITOR</th><th>STATUS</th><th>RESPONSE</th><th>CHECK INTERVAL</th><th>LAST CHECK</th><th></th></tr></thead>
+      <tbody id="monitor-rows"></tbody>
+    </table>
+    <div class="empty-state" id="monitor-empty" hidden><span class="empty-mark">⌁</span><strong>No monitors yet</strong><span>Add a website and the worker will start checking it.</span><button class="button button-primary" data-add-monitor type="button">Add your first monitor</button></div>
+  </div>
+</section>
+
+<section class="panel chart-panel standalone-panel">
+  <div class="panel-heading">
+    <div><span class="panel-kicker">RECENT CHECKS</span><h2>Response time</h2><p id="chart-caption">Select a monitor to see its history.</p></div>
+    <select id="chart-monitor" aria-label="Monitor to chart"><option value="">No monitors</option></select>
+  </div>
+  <div class="chart-summary"><strong id="average-response">—</strong><span>average response time</span><span class="chart-unit">MS</span></div>
+  <div class="chart-wrap">
+    <svg id="response-chart" viewBox="0 0 640 220" role="img" aria-label="Monitor response-time chart">
+      <line class="chart-gridline" x1="42" y1="20" x2="630" y2="20"></line>
+      <line class="chart-gridline" x1="42" y1="75" x2="630" y2="75"></line>
+      <line class="chart-gridline" x1="42" y1="130" x2="630" y2="130"></line>
+      <line class="chart-gridline" x1="42" y1="185" x2="630" y2="185"></line>
+      <text class="chart-axis-label" x="4" y="23">ms</text>
+      <polyline id="response-line" points=""></polyline>
+    </svg>
+    <div class="chart-empty" id="chart-empty">Your response-time chart will appear after the first check.</div>
+  </div>
+  <div class="chart-foot"><span>Oldest check</span><span>Most recent</span></div>
+</section>
+
+<dialog class="monitor-dialog" id="monitor-dialog">
+  <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="Close dialog">×</button></form>
+  <span class="panel-kicker">NEW WEBSITE</span><h2>Add a monitor</h2><p>Enter a public website URL for the worker to check.</p>
+  <form id="monitor-form" class="monitor-form">
+    <label for="monitor-name">Monitor name</label><input id="monitor-name" name="name" maxlength="80" placeholder="My website" required>
+    <label for="monitor-url">Website URL</label><input id="monitor-url" name="url" type="url" placeholder="https://example.com" required>
+    <label for="monitor-interval">Check every</label>
+    <select id="monitor-interval" name="interval_seconds"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option><option value="3600">1 hour</option></select>
+    <div class="dialog-actions"><button class="button button-quiet" id="cancel-monitor" type="button">Cancel</button><button class="button button-primary" type="submit">Create monitor</button></div>
+  </form>
+</dialog>
+{% endblock %}

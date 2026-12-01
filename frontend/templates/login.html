@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a23">
+  <title>Sign in | Uptime Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-visual" aria-label="Uptime Watch monitoring overview">
+      <a class="auth-brand" href="/" aria-label="Uptime Watch"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>uptime<span>watch</span></span></a>
+      <div class="visual-copy"><span class="visual-kicker">WEBSITE MONITORING / 01</span><h1>Know when<br>you’re down.</h1><p>One clear view of your websites, response times, and incidents.</p></div>
+      <div class="mini-flow" aria-label="Monitoring steps">
+        <div class="mini-flow-head"><span>MONITORING LOOP</span><span class="mini-live"><i></i> ACTIVE</span></div>
+        <div class="mini-flow-step"><span class="mini-step-check">✓</span><span>Check your website</span><code>HTTP</code></div>
+        <div class="mini-flow-step"><span class="mini-step-check">✓</span><span>Record response time</span><code>CHART</code></div>
+        <div class="mini-flow-step"><span class="mini-step-check">✓</span><span>Show incidents</span><code>ALERT</code></div>
+      </div>
+      <div class="visual-bottom"><span>MONITORS</span><i></i><span>INCIDENTS</span><i></i><span>STATUS</span></div>
+    </section>
+    <section class="auth-main">
+      <div class="auth-topline"><span>CONTROL ROOM</span><a href="{{ url_for('signup') }}">Create account <span aria-hidden="true">→</span></a></div>
+      <div class="auth-form-wrap">
+        <div class="auth-emblem" aria-hidden="true"><span class="brand-mark"><span></span><span></span><span></span></span></div>
+        <div class="form-kicker">WELCOME BACK</div>
+        <h2>Sign in to Uptime Watch</h2>
+        <p class="form-intro">Sign in to check on your websites.</p>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}<div class="auth-alert" role="alert">{{ messages[0] }}</div>{% endif %}
+        {% endwith %}
+        <form class="auth-form" method="post" autocomplete="on">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label for="username">Username</label>
+          <div class="input-wrap"><span class="field-symbol" aria-hidden="true">ID</span><input id="username" name="username" type="text" autocomplete="username" placeholder="Your username" required autofocus></div>
+          <div class="password-label"><label for="password">Password</label><span>Your account password</span></div>
+          <div class="input-wrap"><span class="field-symbol lock-symbol" aria-hidden="true">●</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+          <button class="sign-in-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="auth-note"><span class="secure-icon" aria-hidden="true">✓</span><span>Protected session · signs out after 8 hours</span></div>
+      </div>
+      <footer class="auth-footer"><span>UPTIME WATCH <i>/</i> WEBSITE MONITORING</span><span>AUTHENTICATED ACCESS</span></footer>
+    </section>
+  </main>
+</body>
+</html>

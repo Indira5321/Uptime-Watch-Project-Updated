@@ -1,0 +1,26 @@
+{% extends "workspace_base.html" %}
+{% block page_content %}
+<section class="page-intro">
+  <div><div class="eyebrow">YOUR WEBSITES · LIVE MONITORING</div><h1>Dashboard</h1><p>A quick summary of website health and open incidents.</p></div>
+  <a class="button button-primary" href="{{ url_for('monitors_page') }}"><span>＋</span> Manage monitors</a>
+</section>
+
+<section class="health-banner" aria-live="polite">
+  <span class="health-symbol" id="health-symbol">✓</span>
+  <div><strong id="overall-status">Checking your monitors…</strong><small id="overall-caption">Monitor checks will appear here.</small></div>
+  <span class="last-refresh" id="last-refresh">Refreshing…</span>
+</section>
+
+<section class="stat-grid" aria-label="Monitor summary">
+  <article class="stat-card"><span class="stat-label">TOTAL MONITORS</span><strong id="total-monitors">0</strong><small>Websites you are watching</small></article>
+  <article class="stat-card stat-good"><span class="stat-label">UP</span><strong id="up-monitors">0</strong><small>Responding to checks</small></article>
+  <article class="stat-card stat-bad"><span class="stat-label">DOWN</span><strong id="down-monitors">0</strong><small>Need your attention</small></article>
+  <article class="stat-card"><span class="stat-label">OPEN INCIDENTS</span><strong id="open-incidents">0</strong><small>Unresolved outages</small></article>
+</section>
+
+<section class="overview-actions" aria-label="Workspace pages">
+  <a class="panel overview-action" href="{{ url_for('monitors_page') }}"><span class="panel-kicker">WEBSITE HEALTH</span><strong>Monitors <span aria-hidden="true">→</span></strong><span>View response times, add a website, or remove a monitor.</span></a>
+  <a class="panel overview-action" href="{{ url_for('incidents_page') }}"><span class="panel-kicker">EVENT HISTORY</span><strong>Incidents <span aria-hidden="true">→</span></strong><span>Review outages, acknowledge them, and resolve incidents.</span></a>
+  <a class="panel overview-action" href="{{ url_for('alerts_page') }}"><span class="panel-kicker">NOTIFICATIONS</span><strong>Alert settings <span aria-hidden="true">→</span></strong><span>Configure a webhook for each monitored website.</span></a>
+</section>
+{% endblock %}

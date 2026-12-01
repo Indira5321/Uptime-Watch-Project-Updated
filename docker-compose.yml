@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_PATH: /data/uptime-watch.sqlite
+      APP_USERNAME: ${APP_USERNAME:-}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      APP_SECRET_KEY: ${APP_SECRET_KEY:?Set APP_SECRET_KEY in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    volumes:
+      - app_data:/data
+    ports:
+      - "${APP_PORT:-8080}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  monitor-worker:
+    build: .
+    restart: unless-stopped
+    command: ["python", "-m", "backend.monitor_worker"]
+    environment:
+      DATABASE_PATH: /data/uptime-watch.sqlite
+      MONITOR_WORKERS: ${MONITOR_WORKERS:-4}
+    volumes:
+      - app_data:/data
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  app_data:
